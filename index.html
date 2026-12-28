@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weatherly | Weather Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Top navigation -->
+    <header class="topbar">
+
+        <div class="logo">
+            <span class="logo-icon">☀</span>
+            <span>Weatherly</span>
+        </div>
+
+        <p class="topbar-text">Your daily weather companion</p>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- Welcome section -->
+        <section class="welcome-section">
+
+            <div>
+                <p class="small-heading">WEATHER DASHBOARD</p>
+
+                <h1>Good day, explorer.</h1>
+
+                <p class="welcome-text">
+                    Check the weather and plan your day better.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- City search section -->
+        <section class="search-section">
+
+            <form id="searchForm">
+
+                <label for="cityInput">Search for a city</label>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Enter city name..."
+                        aria-label="Search for a city"
+                        required
+                    >
+
+                    <button type="submit" id="searchButton">
+                        Search
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="statusMessage" class="status-message">
+                Loading weather information...
+            </p>
+
+        </section>
+
+
+        <!-- Current weather section -->
+        <section class="weather-card">
+
+            <div class="weather-info">
+
+                <div>
+
+                    <p class="weather-label">CURRENT WEATHER</p>
+
+                    <h2 id="cityName">Vadodara</h2>
+
+                    <p id="countryName">India</p>
+
+                    <p id="weatherDate">Today</p>
+
+                </div>
+
+
+                <div class="temperature-section">
+
+                    <div class="weather-icon" id="weatherIcon">
+                        ☀️
+                    </div>
+
+                    <h3 id="temperature">--°</h3>
+
+                    <p id="weatherCondition">Loading...</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="weather-bottom">
+
+                <p id="feelsLike">Feels like --°C</p>
+
+                <p id="heroSummary">
+                    Weather details will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Weather highlights section -->
+        <section class="highlights-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="small-heading">TODAY'S WEATHER</p>
+
+                    <h2>Weather Highlights</h2>
+                </div>
+
+            </div>
+
+
+            <div class="highlights-grid">
+
+                <div class="highlight-card">
+                    <p>Humidity</p>
+                    <h3 id="humidity">--%</h3>
+                </div>
+
+
+                <div class="highlight-card">
+                    <p>Wind Speed</p>
+                    <h3 id="windSpeed">-- km/h</h3>
+                </div>
+
+
+                <div class="highlight-card">
+                    <p>UV Index</p>
+                    <h3 id="uvIndex">--</h3>
+                    <small id="uvDescription">Loading...</small>
+                </div>
+
+
+                <div class="highlight-card">
+                    <p>Feels Like</p>
+                    <h3 id="feelsHighlight">--°C</h3>
+                </div>
+
+
+                <div class="highlight-card">
+                    <p>Sunrise</p>
+                    <h3 id="sunrise">--:--</h3>
+                </div>
+
+
+                <div class="highlight-card">
+                    <p>Sunset</p>
+                    <h3 id="sunset">--:--</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Seven-day forecast section -->
+        <section class="forecast-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="small-heading">NEXT SEVEN DAYS</p>
+
+                    <h2>Weekly Forecast</h2>
+                </div>
+
+            </div>
+
+
+            <div class="forecast-grid" id="forecastContainer">
+
+                <!-- Forecast cards are added using JavaScript -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>Made with care by Weatherly.</p>
+
+        <p>Weather data powered by Open-Meteo.</p>
+
+    </footer>
+
+
+    <!-- JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>
