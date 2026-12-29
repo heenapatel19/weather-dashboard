@@ -1,227 +1,124 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Weatherly | Weather Dashboard</title>
-
-    <!-- Google Fonts -->
+    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- CSS file -->
-    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Top navigation -->
-    <header class="topbar">
+    <div class="dashboard">
 
-        <div class="logo">
-            <span class="logo-icon">☀</span>
-            <span>Weatherly</span>
-        </div>
+        <header class="header">
+            <div class="logo">🌤️ Weatherly</div>
+            <p>Your personal weather space</p>
+        </header>
 
-        <p class="topbar-text">Your daily weather companion</p>
+        <main>
 
-    </header>
-
-
-    <main class="container">
-
-        <!-- Welcome section -->
-        <section class="welcome-section">
-
-            <div>
-                <p class="small-heading">WEATHER DASHBOARD</p>
-
-                <h1>Good day, explorer.</h1>
-
-                <p class="welcome-text">
-                    Check the weather and plan your day better.
-                </p>
-            </div>
-
-        </section>
-
-
-        <!-- City search section -->
-        <section class="search-section">
-
-            <form id="searchForm">
-
-                <label for="cityInput">Search for a city</label>
-
-                <div class="search-box">
-
+            <section class="search-section">
+                <form id="searchForm">
                     <input
                         type="text"
                         id="cityInput"
                         placeholder="Enter city name..."
-                        aria-label="Search for a city"
-                        required
+                        aria-label="Enter city name"
                     >
+                    <button type="submit">Search</button>
+                </form>
+                <p id="statusMessage"></p>
+            </section>
 
-                    <button type="submit" id="searchButton">
-                        Search
-                    </button>
+            <section class="current-weather card">
 
+                <div class="location">
+                    <div>
+                        <h2 id="cityName">Vadodara</h2>
+                        <p id="countryName">India</p>
+                    </div>
+                    <p id="weatherDate"></p>
                 </div>
 
-            </form>
-
-            <p id="statusMessage" class="status-message">
-                Loading weather information...
-            </p>
-
-        </section>
-
-
-        <!-- Current weather section -->
-        <section class="weather-card">
-
-            <div class="weather-info">
-
-                <div>
-
-                    <p class="weather-label">CURRENT WEATHER</p>
-
-                    <h2 id="cityName">Vadodara</h2>
-
-                    <p id="countryName">India</p>
-
-                    <p id="weatherDate">Today</p>
-
-                </div>
-
-
-                <div class="temperature-section">
-
-                    <div class="weather-icon" id="weatherIcon">
-                        ☀️
+                <div class="weather-main">
+                    <div>
+                        <div class="temperature-row">
+                            <h1 id="temperature">28°C</h1>
+                            <button id="unitToggle" type="button">Switch to °F</button>
+                        </div>
+                        <p id="weatherCondition">Sunny</p>
+                        <p id="feelsLike">Feels like 30°C</p>
                     </div>
 
-                    <h3 id="temperature">--°</h3>
-
-                    <p id="weatherCondition">Loading...</p>
-
+                    <div class="weather-icon" id="weatherIcon">☀️</div>
                 </div>
 
-            </div>
-
-
-            <div class="weather-bottom">
-
-                <p id="feelsLike">Feels like --°C</p>
-
-                <p id="heroSummary">
-                    Weather details will appear here.
+                <p id="heroSummary" class="summary">
+                    It's a beautiful day. Enjoy the sunshine!
                 </p>
 
-            </div>
+            </section>
 
-        </section>
+            <section class="highlights-section">
+                <h2>Today's Highlights</h2>
 
+                <div class="highlights-grid">
 
-        <!-- Weather highlights section -->
-        <section class="highlights-section">
+                    <div class="card highlight-card">
+                        <p>Humidity</p>
+                        <h3 id="humidity">65%</h3>
+                    </div>
 
-            <div class="section-heading">
+                    <div class="card highlight-card">
+                        <p>Wind Speed</p>
+                        <h3 id="windSpeed">12 km/h</h3>
+                    </div>
 
-                <div>
-                    <p class="small-heading">TODAY'S WEATHER</p>
+                    <div class="card highlight-card">
+                        <p>UV Index</p>
+                        <h3 id="uvIndex">6</h3>
+                        <small id="uvDescription">High</small>
+                    </div>
 
-                    <h2>Weather Highlights</h2>
+                    <div class="card highlight-card">
+                        <p>Feels Like</p>
+                        <h3 id="feelsHighlight">30°C</h3>
+                    </div>
+
+                    <div class="card highlight-card">
+                        <p>Sunrise</p>
+                        <h3 id="sunrise">06:45 AM</h3>
+                    </div>
+
+                    <div class="card highlight-card">
+                        <p>Sunset</p>
+                        <h3 id="sunset">06:10 PM</h3>
+                    </div>
+
                 </div>
+            </section>
 
-            </div>
+            <section class="forecast-section">
+                <h2>7-Day Forecast</h2>
 
+                <!-- JavaScript will create forecast cards here -->
+                <div class="forecast-container" id="forecastContainer"></div>
 
-            <div class="highlights-grid">
+            </section>
 
-                <div class="highlight-card">
-                    <p>Humidity</p>
-                    <h3 id="humidity">--%</h3>
-                </div>
+        </main>
 
+        <footer>
+            
+        </footer>
 
-                <div class="highlight-card">
-                    <p>Wind Speed</p>
-                    <h3 id="windSpeed">-- km/h</h3>
-                </div>
+    </div>
 
-
-                <div class="highlight-card">
-                    <p>UV Index</p>
-                    <h3 id="uvIndex">--</h3>
-                    <small id="uvDescription">Loading...</small>
-                </div>
-
-
-                <div class="highlight-card">
-                    <p>Feels Like</p>
-                    <h3 id="feelsHighlight">--°C</h3>
-                </div>
-
-
-                <div class="highlight-card">
-                    <p>Sunrise</p>
-                    <h3 id="sunrise">--:--</h3>
-                </div>
-
-
-                <div class="highlight-card">
-                    <p>Sunset</p>
-                    <h3 id="sunset">--:--</h3>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- Seven-day forecast section -->
-        <section class="forecast-section">
-
-            <div class="section-heading">
-
-                <div>
-                    <p class="small-heading">NEXT SEVEN DAYS</p>
-
-                    <h2>Weekly Forecast</h2>
-                </div>
-
-            </div>
-
-
-            <div class="forecast-grid" id="forecastContainer">
-
-                <!-- Forecast cards are added using JavaScript -->
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- Footer -->
-    <footer class="footer">
-
-        <p>Made with care by Weatherly.</p>
-
-        <p>Weather data powered by Open-Meteo.</p>
-
-    </footer>
-
-
-    <!-- JavaScript file -->
     <script src="script.js"></script>
-
 </body>
 </html>
